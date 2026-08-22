@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:immozen/exports/main_export.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 
 enum LoginType {
   google('0'),
@@ -142,7 +143,7 @@ class AuthRepository {
 
       if (settings.authorizationStatus == AuthorizationStatus.authorized) {
         // iOS: wait for APNS token to be ready
-        if (Platform.isIOS) {
+        if (defaultTargetPlatform == TargetPlatform.iOS) {
           String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
           if (apnsToken == null) {
             log('APNS token not ready. Retrying in 2 seconds...');

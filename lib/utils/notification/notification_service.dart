@@ -8,6 +8,7 @@ import 'package:immozen/ui/screens/chat/chat_screen.dart';
 import 'package:immozen/ui/screens/chat_new/message_types/registerar.dart';
 import 'package:immozen/ui/screens/chat_new/model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 
 String currentlyChatingWith = '';
 String currentlyChatPropertyId = '';
@@ -29,7 +30,7 @@ Future<void> updateFCM() async {
 
     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
       // For iOS: wait for APNS token to be available
-      if (Platform.isIOS) {
+      if (defaultTargetPlatform == TargetPlatform.iOS) {
         String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
         if (apnsToken == null) {
           log('APNS token not available. Retrying in 2 seconds...');

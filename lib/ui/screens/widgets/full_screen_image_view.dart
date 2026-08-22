@@ -81,7 +81,7 @@ class _FullScreenImageViewState extends State<FullScreenImageView> {
   Future<String?> getDownloadPath() async {
     Directory? directory;
     try {
-      if (Platform.isIOS) {
+      if (defaultTargetPlatform == TargetPlatform.iOS) {
         directory = await getApplicationDocumentsDirectory();
       } else {
         directory = Directory('/storage/emulated/0/Download');

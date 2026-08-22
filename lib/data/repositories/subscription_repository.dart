@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 
 import 'package:immozen/data/model/data_output.dart';
 import 'package:immozen/data/model/subscription_pacakage_model.dart';
@@ -14,7 +14,7 @@ class SubscriptionRepository {
     final response = await Api.get(
       url: Api.getPackage,
       queryParameters: {
-        'platform': Platform.isIOS ? 'ios' : 'android',
+        'platform': defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
         // "current_user": HiveUtils.getUserId()
       },
     );

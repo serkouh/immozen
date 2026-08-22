@@ -30,6 +30,7 @@ import 'package:immozen/utils/admob/bannerAdLoadWidget.dart';
 import 'package:immozen/utils/network/networkAvailability.dart';
 import 'package:immozen/utils/sliver_grid_delegate_with_fixed_cross_axis_count_and_fixed_height.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:url_launcher/url_launcher.dart' as url_launcher;
 // JWT Token
@@ -189,7 +190,7 @@ void initializeFCMToken() async {
 
   if (settings.authorizationStatus == AuthorizationStatus.authorized) {
     // For iOS, make sure APNS token is set before getting FCM token
-    if (Platform.isIOS) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
       String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
       if (apnsToken == null) {
         log("APNS token not yet available, retrying in 2 seconds...");

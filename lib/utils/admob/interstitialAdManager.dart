@@ -79,7 +79,7 @@ class InterstitialAdManager {
     }
 
     InterstitialAd.load(
-      adUnitId: (Platform.isAndroid
+      adUnitId: (defaultTargetPlatform == TargetPlatform.android
           ? Constant.admobInterstitialAndroid
           : Constant.admobInterstitialIos),
       request: const AdRequest(),

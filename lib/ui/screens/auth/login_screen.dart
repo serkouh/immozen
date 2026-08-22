@@ -10,6 +10,7 @@ import 'package:immozen/utils/strings.dart';
 import 'package:immozen/utils/validator.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:sms_autofill/sms_autofill.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -667,7 +668,7 @@ class LoginScreenState extends State<LoginScreen> {
             inputFormatters: [
               FilteringTextInputFormatter.digitsOnly,
             ],
-            keyboardType: Platform.isIOS
+            keyboardType: defaultTargetPlatform == TargetPlatform.iOS
                 ? const TextInputType.numberWithOptions(signed: true)
                 : TextInputType.number,
             onCodeSubmitted: (code) {
@@ -796,7 +797,7 @@ class LoginScreenState extends State<LoginScreen> {
   //               Row(
   //                 mainAxisAlignment: MainAxisAlignment.center,
   //                 children: [
-  //                   if (Platform.isIOS)
+  //                   if (defaultTargetPlatform == TargetPlatform.iOS)
   //                     GestureDetector(
   //                       onTap: () {
   //                         HelperUtils.unfocus();
@@ -948,7 +949,7 @@ class LoginScreenState extends State<LoginScreen> {
   //             SizedBox(
   //               height: 20.rh(context),
   //             ),
-  //             if (Platform.isIOS) ...[
+  //             if (defaultTargetPlatform == TargetPlatform.iOS) ...[
   //               GestureDetector(
   //                 onTap: () {
   //                   HelperUtils.unfocus();
@@ -1150,7 +1151,7 @@ class LoginScreenState extends State<LoginScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (Platform.isIOS)
+            if (defaultTargetPlatform == TargetPlatform.iOS)
               _buildSocialButton(
                 context: context,
                 icon: AppIcons.apple,
@@ -1226,7 +1227,7 @@ class LoginScreenState extends State<LoginScreen> {
           SizedBox(
             height: 20.rh(context),
           ),
-          if (Platform.isIOS) ...[
+          if (defaultTargetPlatform == TargetPlatform.iOS) ...[
             GestureDetector(
               onTap: () {
                 HelperUtils.unfocus();
@@ -1345,7 +1346,7 @@ class LoginScreenState extends State<LoginScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (Platform.isIOS)
+              if (defaultTargetPlatform == TargetPlatform.iOS)
                 _buildSocialButton(
                   context: context,
                   icon: AppIcons.apple,

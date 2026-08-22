@@ -15,6 +15,7 @@ import 'package:immozen/utils/payment/in_app_purchase/inAppPurchaseManager.dart'
 import 'package:immozen/utils/payment/lib/payment.dart';
 import 'package:immozen/utils/payment/lib/payment_service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 
 class SubscriptionPackageListScreen extends StatefulWidget {
   const SubscriptionPackageListScreen({super.key, this.from});
@@ -113,7 +114,7 @@ class _SubscriptionPackageListScreenState
           );
       return;
     }
-    if (Platform.isIOS) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
       /* await inAppPurchase.buy(
         subscriptionPackage!.iosProductId!,
         subscriptionPackage.id!.toString(),
@@ -638,7 +639,7 @@ class _SubscriptionPackageListScreenState
                       );
                   return;
                 }
-                if (Platform.isIOS) {
+                if (defaultTargetPlatform == TargetPlatform.iOS) {
                   /* await inAppPurchase.buy(
                     // "android.test.purchased" ??
                     subscriptionPacakge.iosProductId!,

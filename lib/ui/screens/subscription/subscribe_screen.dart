@@ -4,6 +4,7 @@ import 'package:immozen/data/model/subscription_pacakage_model.dart';
 import 'package:immozen/exports/main_export.dart';
 import 'package:immozen/utils/payment/gatways/paypal.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 
 //import 'package:webview_flutter/webview_flutter.dart';
 
@@ -223,9 +224,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
   String generateReference(String email) {
     late String platform;
-    if (Platform.isIOS) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
       platform = 'I';
-    } else if (Platform.isAndroid) {
+    } else if (defaultTargetPlatform == TargetPlatform.android) {
       platform = 'A';
     }
     final reference =

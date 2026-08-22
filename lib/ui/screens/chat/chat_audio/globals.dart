@@ -1,11 +1,14 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 class ChatGlobals {
   ChatGlobals._();
 
   static Future<void> init() async {
-    documentPath = '${(await getApplicationDocumentsDirectory()).path}/';
+    if (!kIsWeb) {
+      documentPath = '${(await getApplicationDocumentsDirectory()).path}/';
+    }
   }
 
   static const double borderRadius = 27;

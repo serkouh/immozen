@@ -1,7 +1,7 @@
-import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 
 ///This router will be show blurred transations
 ///this will provide fade transiton also.
@@ -46,7 +46,7 @@ class BlurredRouter extends PageRoute<void> {
 // Tween<int> tween = Tween(begin: 0,end: 0);
 
     ///We have to show swipe gesture in ios wo we are making condition here
-    if (Platform.isIOS) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
       final theme = Theme.of(context).pageTransitionsTheme;
 
       return theme.buildTransitions(

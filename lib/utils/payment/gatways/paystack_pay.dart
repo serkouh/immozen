@@ -11,6 +11,7 @@ import 'package:immozen/utils/payment/lib/payment.dart';
 import 'package:immozen/utils/payment/lib/purchase_package.dart';
 import 'package:immozen/utils/ui_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 //import 'package:flutter_paystack/flutter_paystack.dart';
 
 class Paystack extends Payment {
@@ -85,9 +86,9 @@ class Paystack extends Payment {
 
   String generateReference(String email) {
     late String platform;
-    if (Platform.isIOS) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
       platform = 'I';
-    } else if (Platform.isAndroid) {
+    } else if (defaultTargetPlatform == TargetPlatform.android) {
       platform = 'A';
     }
     final reference =

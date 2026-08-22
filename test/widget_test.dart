@@ -1,30 +1,42 @@
-// This is a basic Flutter widget test.
+// Basic unit tests for pure utility functions used across the app.
 //
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// These tests target the HelperUtils helpers that do not depend on
+// platform plugins, so they can run in a plain `flutter test` session.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:immozen//main.dart';
+import 'package:immozen/utils/helper_utils.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('HelperUtils.checkHost', () {
+    test('appends trailing slash when missing', () {
+      expect(HelperUtils.checkHost('https://api.example.com'), 'https://api.example.com/');
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('keeps existing trailing slash', () {
+      expect(HelperUtils.checkHost('https://api.example.com/'), 'https://api.example.com/');
+    });
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  group('HelperUtils.comparableVersion', () {
+    test('parses dotted version into comparable integer', () {
+      expect(HelperUtils.comparableVersion('1.0.0'), 100);
+      expect(HelperUtils.comparableVersion('1.2.3'), 123);
+      expect(HelperUtils.comparableVersion('10.20.30'), 102030);
+    });
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  group('HelperUtils.getFileSizeString', () {
+    test('returns 0b for zero bytes', () {
+      expect(HelperUtils.getFileSizeString(bytes: 0), '0b');
+    });
+
+    test('returns kb for byte sizes above 1024', () {
+      expect(HelperUtils.getFileSizeString(bytes: 2048, decimals: 1), '2.0kb');
+    });
+
+    test('returns mb for byte sizes above 1MB', () {
+      expect(HelperUtils.getFileSizeString(bytes: 1048576), '1mb');
+    });
   });
 }

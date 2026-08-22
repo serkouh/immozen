@@ -6,6 +6,7 @@ import 'package:immozen/exports/main_export.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -563,11 +564,11 @@ class _ProfileScreenState extends State<ProfileScreen>
                               newVersion: Constant.newVersionNumber,
                               svgImagePath: AppIcons.update,
                               onTap: () async {
-                                if (Platform.isIOS) {
+                                if (defaultTargetPlatform == TargetPlatform.iOS) {
                                   await launchUrl(
                                     Uri.parse(Constant.appstoreURLios),
                                   );
-                                } else if (Platform.isAndroid) {
+                                } else if (defaultTargetPlatform == TargetPlatform.android) {
                                   await launchUrl(
                                     Uri.parse(Constant.playstoreURLAndroid),
                                   );
@@ -984,7 +985,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   void shareApp() {
     try {
-      if (Platform.isAndroid) {
+      if (defaultTargetPlatform == TargetPlatform.android) {
         Share.share(
           '${Constant.appName}\n${Constant.playstoreURLAndroid}\n${Constant.shareappText}',
           subject: Constant.appName,

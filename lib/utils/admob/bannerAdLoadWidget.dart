@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:immozen/exports/main_export.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 /*
 class BannerAdWidget extends StatefulWidget {
   const BannerAdWidget({super.key, this.bannerSize = AdSize.largeBanner});
@@ -42,7 +43,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   void initState() {
-    adUnitId = Platform.isAndroid
+    adUnitId = defaultTargetPlatform == TargetPlatform.android
         ? Constant.admobBannerAndroid
         : Constant.admobBannerIos;
     loadAd();

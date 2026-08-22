@@ -11,6 +11,7 @@ import 'package:immozen/utils/helper_utils.dart';
 import 'package:immozen/utils/hive_utils.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 abstract class AuthState {}
@@ -53,7 +54,7 @@ Future<void> updateFCM(BuildContext context) async {
 
     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
       // iOS: Wait until APNS token is ready
-      if (Platform.isIOS) {
+      if (defaultTargetPlatform == TargetPlatform.iOS) {
         String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
         if (apnsToken == null) {
           log('APNS token not yet available. Retrying in 2 seconds...');

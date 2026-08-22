@@ -41,7 +41,7 @@ class HelperUtils {
   }
 
   static Future<bool> hasStoragePermissionGiven() async {
-    if (Platform.isIOS) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
       var permissionGiven = await Permission.storage.isGranted;
       if (!permissionGiven) {
         return permissionGiven = (await Permission.storage.request()).isGranted;
@@ -83,7 +83,7 @@ class HelperUtils {
   }) async {
     Directory? directory;
     try {
-      if (Platform.isIOS) {
+      if (defaultTargetPlatform == TargetPlatform.iOS) {
         directory = await getApplicationDocumentsDirectory();
       } else {
         directory = await getDownloadsDirectory();

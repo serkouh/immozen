@@ -9,6 +9,7 @@ import 'package:immozen/ui/screens/home/home_screen.dart';
 import 'package:immozen/ui/screens/proprties/my_properties_screen.dart';
 import 'package:immozen/ui/screens/userprofile/profile_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -231,7 +232,7 @@ class MainActivityState extends State<MainActivity>
 
   Future<void> versionCheck(settings) async {
     var remoteVersion = settings.getSetting(
-      Platform.isIOS ? SystemSetting.iosVersion : SystemSetting.androidVersion,
+      defaultTargetPlatform == TargetPlatform.iOS ? SystemSetting.iosVersion : SystemSetting.androidVersion,
     );
     final remote = remoteVersion;
 
@@ -252,7 +253,7 @@ class MainActivityState extends State<MainActivity>
     if (remoteVersion > currentVersion) {
       Constant.isUpdateAvailable = true;
       Constant.newVersionNumber = settings.getSetting(
-        Platform.isIOS
+        defaultTargetPlatform == TargetPlatform.iOS
             ? SystemSetting.iosVersion
             : SystemSetting.androidVersion,
       );
@@ -266,7 +267,7 @@ class MainActivityState extends State<MainActivity>
               context,
               dialoge: BlurredDialogBox(
                 onAccept: () async {
-                  if (Platform.isAndroid) {
+                  if (defaultTargetPlatform == TargetPlatform.android) {
                     await launchUrl(
                       Uri.parse(
                         Constant.playstoreURLAndroid,
@@ -306,7 +307,7 @@ class MainActivityState extends State<MainActivity>
               context,
               dialoge: BlurredDialogBox(
                 onAccept: () async {
-                  if (Platform.isAndroid) {
+                  if (defaultTargetPlatform == TargetPlatform.android) {
                     await launchUrl(
                       Uri.parse(
                         Constant.playstoreURLAndroid,

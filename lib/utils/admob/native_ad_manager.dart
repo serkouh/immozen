@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:immozen/exports/main_export.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 
 abstract class NativeAdWidgetContainer {}
 /*
@@ -22,7 +23,7 @@ class _NativeAdWidgetState extends State<NativeAdWidget> {
       Duration.zero,
       () {
         NativeAd(
-          adUnitId: Platform.isIOS
+          adUnitId: defaultTargetPlatform == TargetPlatform.iOS
               ? Constant.admobNativeIos
               : Constant.admobNativeAndroid,
           request: const AdRequest(),
